@@ -77,5 +77,27 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        truoc = None
+        current = self.head
+
+        # Tìm node đầu tiên có value cần rời hàng.
+        while current is not None and current.value != value:
+            truoc = current
+            current = current.next
+
+        # Không tìm thấy: không thay đổi hàng.
+        if current is None:
+            return False
+
+        # Gỡ node khỏi đầu hàng hoặc khỏi vị trí ở giữa/cuối hàng.
+        if truoc is None:
+            self.head = current.next
+        else:
+            truoc.next = current.next
+
+        # Nếu gỡ node cuối, cập nhật tail để enqueue tiếp theo vẫn đúng.
+        if current is self.tail:
+            self.tail = truoc
+
+        self._size -= 1
+        return True
